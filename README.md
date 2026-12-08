@@ -1,2 +1,31 @@
-# Portfolio
-Personal portfolio — Audit, Accounting &amp; Financial Analysis
+# Aditya Bhattacharjee: Portfolio
+
+Audit, accounting and financial analysis. ACCA Affiliate, based in Dubai.
+
+**Live site:** https://jumana2907.github.io/Portfolio/
+
+## Projects
+
+| Project | What it does | Try it |
+|---|---|---|
+| [Audit Sampling Calculator](projects/audit-sampling/) | Monetary unit and random sampling with an Excel working paper | [Open](https://jumana2907.github.io/Portfolio/projects/audit-sampling/) |
+
+## Using the calculator
+
+1. Open the link and choose **Monetary unit** or **Random**.
+2. Upload an .xlsx or .csv file with headings in the first row, or load the made-up sample data.
+3. Enter performance materiality (MUS) or the number of items (random).
+4. Click **Draw sample**, then **Download Excel**.
+
+Example: with performance materiality of AED 100,000 and a confidence factor of 2, the interval is AED 50,000. A sampling population of AED 900,000 then gives 18 selection points.
+
+Files are read in your browser and are not uploaded anywhere.
+
+## Folders
+
+- `projects/`: one folder per project
+- `certs/`: certificates shown on the site
+
+## Note
+
+Projects are for learning and use made-up data. They do not represent any firm's methodology.

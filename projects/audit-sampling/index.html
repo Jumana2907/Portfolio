@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Audit Sampling Calculator — Aditya Bhattacharjee</title>
+<meta name="description" content="Monetary unit sampling and random sampling in the browser, with an Excel working paper download.">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="accent-bar"></div>
+<div class="sheet">
+
+  <header>
+    <a class="back" href="../../">← Back to portfolio</a>
+    <div class="eyebrow">Audit tool</div>
+    <h1>Audit Sampling Calculator</h1>
+    <p class="intro">Monetary unit sampling for tests of details, and random sampling for stock counts. Your file is read in this browser and is not uploaded anywhere.</p>
+  </header>
+
+  <section>
+    <h2><span class="num">01</span> Method</h2>
+    <div class="tabs">
+      <button type="button" class="btn primary" id="tab-mus" aria-pressed="true">Monetary unit</button>
+      <button type="button" class="btn" id="tab-random" aria-pressed="false">Random</button>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">02</span> Population</h2>
+    <label class="field">Excel (.xlsx) or CSV file, headings in the first row
+      <input type="file" id="file" accept=".xlsx,.csv">
+    </label>
+    <button type="button" class="link" id="demo">Or load made-up sample data</button>
+    <p class="status" id="file-status" role="status"></p>
+    <div class="grid">
+      <label class="field">Reference column<select id="id-col"></select></label>
+      <label class="field"><span id="amount-label">Amount column</span><select id="amount-col"></select></label>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">03</span> Parameters</h2>
+    <div class="grid" id="mus-inputs">
+      <label class="field">Performance materiality (AED)
+        <input type="text" inputmode="decimal" id="pm" placeholder="100,000">
+        <small>Items of this value or more are tested in full.</small>
+      </label>
+      <label class="field">Confidence factor
+        <select id="factor">
+          <option value="3">3.00 (95%)</option>
+          <option value="2.31">2.31 (90%)</option>
+          <option value="2" selected>2.00 (about 86%)</option>
+          <option value="1.61">1.61 (80%)</option>
+          <option value="1">1.00 (about 63%)</option>
+        </select>
+        <small>Zero expected misstatement assumed.</small>
+      </label>
+      <label class="field">Sampling interval (AED)
+        <input type="text" inputmode="decimal" id="interval">
+        <small id="interval-note">PM ÷ factor. Type over it to set your own.</small>
+      </label>
+      <label class="field">Random start (optional)
+        <input type="text" inputmode="decimal" id="start">
+        <small>Leave blank to generate one.</small>
+      </label>
+    </div>
+    <div class="grid" id="random-inputs" hidden>
+      <label class="field">Number of items to select
+        <input type="text" inputmode="numeric" id="count" placeholder="10">
+      </label>
+      <label class="field">Seed (optional)
+        <input type="text" inputmode="numeric" id="seed">
+        <small>Same seed and file gives the same picks.</small>
+      </label>
+    </div>
+    <button type="button" class="btn primary run" id="run">Draw sample</button>
+    <p class="status error" id="error" role="alert"></p>
+  </section>
+
+  <section id="results" hidden>
+    <h2><span class="num">04</span> Results</h2>
+    <div class="stats" id="stats"></div>
+    <ul class="warnings" id="warnings"></ul>
+    <button type="button" class="btn primary" id="download">Download Excel</button>
+    <div id="tables"></div>
+  </section>
+
+  <footer>
+    <span class="stamp">✓ REVIEWED &amp; PREPARED</span><br>
+    BY A. BHATTACHARJEE — DUBAI, UAE
+  </footer>
+</div>
+<script src="exceljs.min.js"></script>
+<script src="sample-data.js"></script>
+<script src="sampling.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

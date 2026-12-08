@@ -457,6 +457,22 @@
   .btn.primary:hover,.btn.primary:focus-visible{background:var(--accent);border-color:var(--accent);color:var(--paper);}
   a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
 
+  /* ---------- Projects ---------- */
+  .project-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;}
+  .project{
+    display:flex;flex-direction:column;
+    background:var(--card);border:1px solid var(--line);border-top:3px solid var(--accent);
+    padding:20px 18px;text-decoration:none;color:var(--ink);
+    transition:box-shadow .2s ease, transform .2s ease;
+  }
+  .project:hover{box-shadow:0 6px 18px rgba(22,35,62,0.08);transform:translateY(-2px);}
+  .project-tag,.project-link{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent);}
+  .project-title{font-family:'Fraunces',serif;font-size:20px;font-weight:500;line-height:1.25;margin:10px 0;}
+  .project-text{font-size:13.5px;line-height:1.6;color:var(--ink-soft);margin:0 0 14px;}
+  .project-facts{display:flex;gap:22px;border-top:1px dotted var(--ink-soft);padding-top:12px;margin:auto 0 14px;}
+  .project-facts b{display:block;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;}
+  .project-facts span{font-size:11.5px;color:var(--ink-soft);}
+
   /* ---------- Education ---------- */
   .edu-row{
     display:flex;
@@ -782,10 +798,29 @@
     </div>
   </section>
 
+  <section id="projects">
+    <h2 class="sec-title">
+      <svg viewBox="0 0 20 20" fill="none" stroke="#8A2432" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M2 5 h6 l2 2 h8 v10 h-16 z"/></svg>
+      <span class="num">05</span> Projects
+    </h2>
+    <div class="project-grid">
+      <a class="project" href="projects/audit-sampling/">
+        <span class="project-tag">Web tool · Audit</span>
+        <span class="project-title">Audit sampling calculator</span>
+        <p class="project-text">Separates high value items, draws a monetary unit or random sample, and exports the working paper to Excel.</p>
+        <div class="project-facts">
+          <div><b>MUS + Random</b><span>Methods</span></div>
+          <div><b>Made-up</b><span>Test data</span></div>
+        </div>
+        <span class="project-link">Open calculator ↗</span>
+      </a>
+    </div>
+  </section>
+
   <section id="education">
     <h2 class="sec-title">
       <svg viewBox="0 0 20 20" fill="none" stroke="#8A2432" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M2 8 L10 4 L18 8 L10 12 Z"/><path d="M5 10 V14 C5 15.5 15 15.5 15 14 V10"/></svg>
-      <span class="num">05</span> Education &amp; Qualifications
+      <span class="num">06</span> Education &amp; Qualifications
     </h2>
     <div class="edu-row">
       <span class="edu-title">CFA Level 1 Candidate<span class="edu-sub">CFA Institute · Exam scheduled November 2026</span></span>
@@ -805,7 +840,7 @@
   <section id="volunteering" hidden>
     <h2 class="sec-title">
       <svg viewBox="0 0 20 20" fill="none" stroke="#8A2432" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M10 17 C4 12.5 2.5 9.5 2.5 7 A3.7 3.7 0 0 1 10 5.6 A3.7 3.7 0 0 1 17.5 7 C17.5 9.5 16 12.5 10 17 Z"/></svg>
-      <span class="num">06</span> Volunteering
+      <span class="num">07</span> Volunteering
     </h2>
     <div id="vol-list"></div>
   </section>
@@ -823,7 +858,7 @@
   <section id="credentials">
     <h2 class="sec-title">
       <svg viewBox="0 0 20 20" fill="none" stroke="#8A2432" stroke-width="1.6" aria-hidden="true" focusable="false"><rect x="3" y="2" width="14" height="16" rx="1"/><path d="M7 6 L11 6 M7 9 L13 9"/><circle cx="8.5" cy="13" r="2.2"/><path d="M7 15.5 L7 18 L8.5 17 L10 18 L10 15.5"/></svg>
-      <span class="num">06</span> Credentials
+      <span class="num">08</span> Credentials
     </h2>
     <div class="cred-list">
       <a class="cred-row" href="certs/top-affiliate.pdf" target="_blank" rel="noopener">
@@ -860,7 +895,7 @@
   <section id="recommendations">
     <h2 class="sec-title">
       <svg viewBox="0 0 20 20" fill="none" stroke="#8A2432" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M4 4 h12 v9 h-7 l-3 3 v-3 h-2 z"/></svg>
-      <span class="num">07</span> Recommendations
+      <span class="num">09</span> Recommendations
     </h2>
     <div class="rec-grid">
       <div class="rec-card">

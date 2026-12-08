@@ -25,6 +25,8 @@ Files are read in your browser and are not uploaded anywhere.
 
 - `projects/`: one folder per project
 - `certs/`: certificates shown on the site
+- `images/`: photos shown on the site, one subfolder per section
+- `assets/`: site icons and the link-preview image
 
 ## Note
 

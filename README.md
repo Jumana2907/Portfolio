@@ -9,8 +9,9 @@ Audit, accounting and financial analysis. ACCA Affiliate, based in Dubai.
 | Project | What it does | Try it |
 |---|---|---|
 | [Audit Sampling Calculator](projects/audit-sampling/) | Monetary unit and random sampling with an Excel working paper | [Open](https://jumana2907.github.io/Portfolio/projects/audit-sampling/) |
+| [Financial Ratio Analyser](projects/ratio-analyser/) | 17 ratios across up to five years with Excel workings | [Open](https://jumana2907.github.io/Portfolio/projects/ratio-analyser/) |
 
-## Using the calculator
+## Using the sampling calculator
 
 1. Open the link and choose **Monetary unit** or **Random**.
 2. Upload an .xlsx or .csv file with headings in the first row, or load the made-up sample data.

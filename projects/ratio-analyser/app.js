@@ -6,6 +6,7 @@ var mapping = [];
 var years = [];        // column headings
 var figures = {};      // { key: [text per year] }
 var results = null;
+var view = '';         // sheet being shown; '' means all sheets
 
 function element(tag, text, className) {
   var e = document.createElement(tag);
@@ -99,8 +100,45 @@ function load(name, sheets) {
   mapping = guessMapping(read.lines);
   var matched = mapping.filter(Boolean).length;
   $('file-status').textContent = name + ': ' + read.lines.length + ' lines read, ' + matched + ' matched, years ' + years.join(', ') + '.';
+  setUpSheetViews();
   drawMatches();
   fillFigures();
+
+  var skipped = sheets.filter(function (s) { return !readStatements([s]).lines.length; }).map(function (s) { return s.name; });
+  if (skipped.length) $('file-status').textContent += ' Skipped (no year headings or figures): ' + skipped.join(', ') + '.';
+}
+
+/* ---------- Choosing a sheet ---------- */
+function sheetNames() {
+  if (!statements) return [];
+  return statements.lines.map(function (l) { return l.sheet; })
+    .filter(function (name, i, all) { return all.indexOf(name) === i; });
+}
+
+function setUpSheetViews() {
+  var names = sheetNames();
+  view = '';
+  document.querySelectorAll('.sheet-view').forEach(function (select) {
+    select.textContent = '';
+    select.add(new Option('All sheets', ''));
+    names.forEach(function (name) { select.add(new Option(name, name)); });
+    $(select.id + '-field').hidden = names.length < 2;
+  });
+}
+
+function changeView(name) {
+  view = name;
+  document.querySelectorAll('.sheet-view').forEach(function (select) { select.value = name; });
+  if (statements) drawMatches();
+  if (results) drawRatios();
+}
+
+// A ratio belongs to one sheet only if every figure it needs was matched from that sheet.
+function fromSheet(ratio, name) {
+  return itemsUsed(ratio).every(function (key) {
+    var matched = statements.lines.filter(function (_, i) { return mapping[i] === key; });
+    return matched.length && matched.every(function (line) { return line.sheet === name; });
+  });
 }
 
 /* ---------- Matching ---------- */
@@ -109,6 +147,7 @@ function drawMatches() {
   table.textContent = '';
   table.append(row(['Sheet', 'Line in your file'].concat(years, 'Read as'), 'th'));
   statements.lines.forEach(function (line, i) {
+    if (view && line.sheet !== view) return;
     var select = element('select');
     select.setAttribute('aria-label', 'Match for ' + line.label);
     select.add(new Option('Ignore', ''));
@@ -213,7 +252,10 @@ function drawRatios() {
   table.textContent = '';
   table.append(row(['Ratio'].concat(years), 'th'));
   var group = '';
+  var shown = 0;
   RATIOS.forEach(function (ratio, r) {
+    if (view && !fromSheet(ratio, view)) return;
+    shown++;
     if (ratio.group !== group) {
       group = ratio.group;
       var heading = element('tr', undefined, 'group');
@@ -230,6 +272,9 @@ function drawRatios() {
     });
     table.append(tr);
   });
+  $('sheet-note').textContent = view
+    ? shown + ' of ' + RATIOS.length + ' ratios use only figures from "' + view + '". Choose All sheets to see the rest.'
+    : '';
   $('results').hidden = false;
 }
 
@@ -314,6 +359,9 @@ $('file').onchange = async function () {
   try { load(file.name, await readFile(file)); }
   catch (err) { $('error').textContent = 'Could not read the file. ' + err.message; }
 };
+document.querySelectorAll('.sheet-view').forEach(function (select) {
+  select.onchange = function () { changeView(select.value); };
+});
 $('demo').onclick = function () {
   $('file').value = '';
   load('Sample company', [{ name: 'CSV', rows: parseCsv(SAMPLE_COMPANY) }]);
@@ -321,6 +369,7 @@ $('demo').onclick = function () {
 $('blank').onclick = function () {
   $('file').value = '';
   reset();
+  setUpSheetViews();
   years = ['2023', '2024', '2025'];
   figures = {};
   ITEMS.forEach(function (item) { figures[item[0]] = ['', '', '']; });

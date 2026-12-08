@@ -69,3 +69,4 @@ td.n{text-align:right;font-family:'IBM Plex Mono',monospace;}
 
 footer{padding-top:28px;font:11px/1.7 'IBM Plex Mono',monospace;color:var(--ink-soft);}
 .stamp{color:var(--accent);font-weight:600;}
+.sheet-field{margin:12px 0 4px;}

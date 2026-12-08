@@ -5,6 +5,8 @@ Calculates 17 ratios across up to five years and exports the workings to Excel. 
 ## How to use it
 
 1. Upload an .xlsx or .csv file (line names on the left, a year above each figure column), use the template, or type figures in.
+If the workbook has several sheets, all are read together. Use the sheet dropdown to view one sheet's lines or ratios.
+
 2. Check how each line was matched and fix any that are wrong.
 3. Confirm the figures. Blank means not available; 0 means nil.
 4. Calculate, then download the Excel file with live formulas.

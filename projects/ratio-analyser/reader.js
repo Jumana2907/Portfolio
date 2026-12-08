@@ -21,6 +21,7 @@ var PATTERNS = {
 function cleanLabel(text) {
   return String(text).toLowerCase()
     .replace(/\(loss\)|\/\s*loss|\/\s*\(loss\)/g, '')
+    .replace(/^\s*\(?(less|add)\)?\s*[:\-]\s*/, '')
     .replace(/['’]/g, '')
     .replace(/[^a-z& ]+/g, ' ')
     .replace(/\s+/g, ' ')

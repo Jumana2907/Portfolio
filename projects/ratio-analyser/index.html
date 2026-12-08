@@ -38,6 +38,9 @@
   <section id="match" hidden>
     <h2><span class="num">02</span> Check the matches</h2>
     <p class="note">Shaded lines were matched. Fix any that are wrong. Lines given the same match are added together. Changing a match refills the figures below.</p>
+    <label class="field sheet-field" id="match-sheet-field" hidden>Sheet
+      <select id="match-sheet" class="sheet-view"></select>
+    </label>
     <div class="table-wrap"><table id="match-table"></table></div>
   </section>
 
@@ -52,8 +55,12 @@
   <section id="results" hidden>
     <h2><span class="num">04</span> Ratios</h2>
     <p class="note">Year-end balances are used. Shaded cells moved sharply on the prior year: 5 percentage points for % ratios, 20% for the others. n/a means a figure is missing or the ratio has no meaning (such as negative equity).</p>
+    <label class="field sheet-field" id="ratio-sheet-field" hidden>Show ratios for
+      <select id="ratio-sheet" class="sheet-view"></select>
+    </label>
+    <p class="note" id="sheet-note" role="status"></p>
     <div class="table-wrap tall"><table id="ratio-table"></table></div>
-    <div class="actions"><button type="button" class="btn primary" id="download">Download Excel</button></div>
+    <div class="actions"><button type="button" class="btn primary" id="download">Download Excel (all ratios)</button></div>
   </section>
 
   <footer>

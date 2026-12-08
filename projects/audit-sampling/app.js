@@ -2,7 +2,8 @@
 
 var $ = function (id) { return document.getElementById(id); };
 var method = 'mus';
-var data = null;       // { fileName, headers, rows }
+var data = null;       // { fileName, headers, rows, sheets }
+var workbook = null;   // { fileName, sheets: [{ name, table }] }
 var workpaper = null;  // list of sheets for the Excel download
 var intervalTyped = false;
 
@@ -58,6 +59,64 @@ function setData(fileName, table) {
   $('file-status').textContent = fileName + ': ' + data.rows.length + ' records loaded.';
 }
 
+/* ---------- Choosing a sheet ---------- */
+var ALL_SHEETS = 'all';
+
+function headingRow(table) {
+  return table.find(function (r) {
+    return r.values.some(function (v) { return String(v).trim() !== ''; });
+  });
+}
+
+// Stacks every sheet into one table. Columns are matched by heading, and a Sheet column is added.
+function combineSheets(sheets) {
+  var filled = sheets.filter(function (s) { return headingRow(s.table); });
+  if (!filled.length) throw new Error('The workbook is empty.');
+  var clean = function (v) { return String(v).trim().toLowerCase(); };
+  var names = function (values) {
+    var list = values.map(clean);
+    while (list.length && !list[list.length - 1]) list.pop();
+    return list;
+  };
+  var first = headingRow(filled[0].table);
+  var wanted = names(first.values);
+  var combined = [{ number: first.number, values: first.values.slice(0, wanted.length).concat('Sheet') }];
+  filled.forEach(function (sheet) {
+    var heading = headingRow(sheet.table);
+    var found = names(heading.values);
+    var order = wanted.map(function (name) { return found.indexOf(name); });
+    if (found.length !== wanted.length || order.indexOf(-1) !== -1) {
+      throw new Error('Sheet "' + sheet.name + '" has different column headings from "' + filled[0].name + '". Pick one sheet, or make the headings match.');
+    }
+    sheet.table.slice(sheet.table.indexOf(heading) + 1).forEach(function (r) {
+      if (!r.values.some(function (v) { return String(v).trim() !== ''; })) return;
+      combined.push({ number: r.number, values: order.map(function (i) { return r.values[i]; }).concat(sheet.name) });
+    });
+  });
+  return { table: combined, used: filled.map(function (s) { return s.name; }) };
+}
+
+function useSheet() {
+  clearResults();
+  data = null;
+  $('file-status').textContent = '';
+  var choice = $('sheet').value;
+  var picked = choice === ALL_SHEETS
+    ? combineSheets(workbook.sheets)
+    : { table: workbook.sheets[choice].table, used: [workbook.sheets[choice].name] };
+  setData(workbook.fileName, picked.table);
+  data.sheets = picked.used;
+  if (workbook.sheets.length > 1) {
+    $('file-status').textContent = workbook.fileName + ': ' + data.rows.length + ' records loaded from ' +
+      picked.used.join(', ') + ' (' + picked.used.length + ' of ' + workbook.sheets.length + ' sheets).';
+  }
+}
+
+function hideSheetChoice() {
+  workbook = null;
+  $('sheet-field').hidden = true;
+}
+
 function fillColumns() {
   ['id-col', 'amount-col'].forEach(function (id) {
     var select = $(id);
@@ -77,14 +136,22 @@ async function readFile(file) {
   if (!/\.xlsx$/i.test(file.name)) throw new Error('Use an .xlsx or .csv file.');
   var book = new ExcelJS.Workbook();
   await book.xlsx.load(await file.arrayBuffer());
-  var sheet = book.worksheets[0];
-  var table = [];
-  sheet.eachRow(function (row, number) {
-    var values = [];
-    for (var c = 1; c <= sheet.columnCount; c++) values.push(plainValue(row.getCell(c).value));
-    table.push({ number: number, values: values });
+  var sheets = book.worksheets.map(function (sheet) {
+    var table = [];
+    sheet.eachRow(function (row, number) {
+      var values = [];
+      for (var c = 1; c <= sheet.columnCount; c++) values.push(plainValue(row.getCell(c).value));
+      table.push({ number: number, values: values });
+    });
+    return { name: sheet.name, table: table };
   });
-  setData(file.name, table);
+  workbook = { fileName: file.name, sheets: sheets };
+  var select = $('sheet');
+  select.textContent = '';
+  sheets.forEach(function (s, i) { select.add(new Option(s.name, i)); });
+  if (sheets.length > 1) select.add(new Option('All sheets combined', ALL_SHEETS));
+  $('sheet-field').hidden = sheets.length < 2;
+  useSheet();
 }
 
 function clearResults() {
@@ -157,6 +224,7 @@ function historySheet(entries) {
     rows: [
       ['Run on', new Date().toLocaleString('en-GB')],
       ['Source file', data.fileName],
+      ['Sheets used', data.sheets ? data.sheets.join(', ') : 'Not applicable (CSV or sample data)'],
       ['Records read', data.rows.length]
     ].concat(entries)
   };
@@ -385,15 +453,21 @@ $('tab-random').onclick = function () { setMethod('random'); };
 $('file').onchange = async function () {
   clearResults();
   data = null;
+  hideSheetChoice();
   $('file-status').textContent = '';
   if (!this.files[0]) return;
   try { await readFile(this.files[0]); }
   catch (err) { $('error').textContent = 'Could not read the file. ' + err.message; }
 };
+$('sheet').onchange = function () {
+  try { useSheet(); }
+  catch (err) { $('error').textContent = err.message; }
+};
 $('demo').onclick = function () {
   var stock = method === 'random';
   var lines = parseCsv(stock ? SAMPLE_STOCK : SAMPLE_LEDGER);
   $('file').value = '';
+  hideSheetChoice();
   clearResults();
   setData(stock ? 'sample-stock-list.csv' : 'sample-ledger.csv', lines.map(function (values, i) { return { number: i + 1, values: values }; }));
   if (stock) $('count').value = '10';
@@ -405,7 +479,7 @@ $('interval').oninput = function () {
   intervalTyped = this.value.trim() !== '';
   if (!intervalTyped) updateInterval();
 };
-document.querySelectorAll('input:not([type=file]), select').forEach(function (e) {
+document.querySelectorAll('input:not([type=file]), select:not(#sheet)').forEach(function (e) {
   e.addEventListener('input', clearResults);
 });
 $('run').onclick = function () {

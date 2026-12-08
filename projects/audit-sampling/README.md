@@ -19,7 +19,7 @@ Excel tabs: Sample, High Value (MUS), Field Statistics, Sampling History, Contro
 
 - Assumes zero expected misstatement.
 - Does not evaluate or project errors found.
-- Reads the first worksheet, with headings in the first row.
+- Headings go in the first row. For a workbook with several sheets, pick one by name or combine them (headings must match).
 - Sample data is made up. This is a learning project, not a firm's audit methodology.
 
 Excel files are handled with [ExcelJS](https://github.com/exceljs/exceljs) (MIT licence).

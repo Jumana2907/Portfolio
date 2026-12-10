@@ -10,6 +10,7 @@ Audit, accounting and financial analysis. ACCA Affiliate, based in Dubai.
 |---|---|---|
 | [Audit Sampling Calculator](projects/audit-sampling/) | Monetary unit and random sampling with an Excel working paper | [Open](https://jumana2907.github.io/Portfolio/projects/audit-sampling/) |
 | [Financial Ratio Analyser](projects/ratio-analyser/) | 17 ratios across up to five years with Excel workings | [Open](https://jumana2907.github.io/Portfolio/projects/ratio-analyser/) |
+| [Journal Entry Testing Tool](projects/je-testing/) | 13 journal entry tests with risk scoring and an Excel working paper | [Open](https://jumana2907.github.io/Portfolio/projects/je-testing/) |
 
 ## Using the sampling calculator
 

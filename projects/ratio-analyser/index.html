@@ -23,8 +23,8 @@
 
   <section>
     <h2><span class="num">01</span> Financial statements</h2>
-    <label class="field">Excel (.xlsx) or CSV: line names on the left, a year heading above each figure column
-      <input type="file" id="file" accept=".xlsx,.csv">
+    <label class="field">Excel (.xlsx), CSV or PDF (text, not scanned): line names on the left, a year heading above each figure column. Balance sheet, income statement, cash flow and equity statement lines are all recognised
+      <input type="file" id="file" accept=".xlsx,.csv,.pdf">
     </label>
     <div class="actions">
       <button type="button" class="link" id="demo">Load made-up sample company</button>
@@ -32,6 +32,10 @@
       <a class="link" href="ratio-template.csv" download>Download blank template</a>
     </div>
     <p class="status" id="file-status" role="status"></p>
+    <div id="sheet-pick" hidden>
+      <p class="note">Sheets to read. Statement sheets are ticked by default; tick others (notes, schedules) if you want their lines too.</p>
+      <div id="sheet-pick-list" class="pick-list"></div>
+    </div>
     <p class="status error" id="error" role="alert"></p>
   </section>
 
@@ -46,7 +50,9 @@
 
   <section id="figures" hidden>
     <h2><span class="num">03</span> Confirm the figures</h2>
-    <p class="note">Edit anything that is wrong or missing. Leave a box blank if the figure is not available; type 0 if it is nil (for example, inventory in a service company).</p>
+    <p class="note">Edit anything that is wrong or missing. Leave a box blank if the figure is not available; type 0 if it is nil (for example, inventory in a service company). Expenses are kept positive. Cash flow figures keep the sign in your file (outflows negative).</p>
+    <label class="check"><input type="checkbox" id="show-empty"> Show lines with no figures</label>
+    <p class="note" id="figure-count"></p>
     <div class="table-wrap tall"><table id="figure-table"></table></div>
     <ul class="warnings" id="warnings"></ul>
     <button type="button" class="btn primary run" id="run">Calculate ratios</button>
@@ -68,10 +74,12 @@
     BY A. BHATTACHARJEE — DUBAI, UAE
   </footer>
 </div>
-<script src="exceljs.min.js"></script>
-<script src="ratios.js"></script>
-<script src="reader.js"></script>
-<script src="sample-data.js"></script>
-<script src="app.js"></script>
+<script src="exceljs.min.js?v=3"></script>
+<script src="ratios.js?v=3"></script>
+<script src="reader.js?v=3"></script>
+<script src="xlsx-lite.js?v=3"></script>
+<script src="pdf-reader.js?v=3"></script>
+<script src="sample-data.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

@@ -83,3 +83,7 @@ td.flag{background:#F3E4C8;font-weight:600;}
 .table-wrap.tall{max-height:none;}
 td select{max-width:180px;}
 .sheet-field{margin:0 0 12px;max-width:320px;}
+
+.check{display:flex;align-items:center;gap:8px;font-size:13px;margin:0 0 6px;}
+.check input{width:auto;}
+.pick-list{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 10px;}

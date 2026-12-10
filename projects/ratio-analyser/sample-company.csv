@@ -1,19 +1,85 @@
 "Sample Trading LLC (made-up), AED",2023,2024,2025
+Statement of profit or loss
 Revenue,8200000,9400000,10000000
-Cost of sales,5300000,6000000,6000000
+Cost of sales,-5300000,-6000000,-6000000
 Gross profit,2900000,3400000,4000000
-Depreciation and amortisation,310000,340000,360000
-Operating profit,980000,1180000,1500000
-Finance costs,160000,150000,125000
-Profit for the year,745000,935000,1251000
+Other income,40000,50000,60000
+Selling and distribution expenses,-600000,-650000,-700000
+General and administrative expenses,-900000,-1000000,-1100000
+Other operating expenses,-50000,-60000,-70000
+Impairment loss on trade receivables,-20000,-25000,-30000
+Operating profit,1370000,1715000,2160000
+Finance income,20000,25000,30000
+Finance costs,-160000,-150000,-125000
+Profit before tax,1230000,1590000,2065000
+Income tax expense,-110700,-143100,-185850
+Net profit/(loss) for the year,1119300,1446900,1879150
+Other comprehensive income/(loss),-10000,15000,20000
+Total comprehensive income/(loss) for the year,1109300,1461900,1899150
+Statement of financial position
+"Property, plant and equipment",3000000,3100000,3300000
+Right-of-use assets,480000,430000,380000
+Intangible assets,150000,140000,130000
+Other non-current assets,70000,60000,50000
+Total non-current assets,3700000,3730000,3860000
 Inventories,900000,1050000,1200000
 Trade and other receivables,1250000,1400000,1500000
-Cash and cash equivalents,420000,610000,900000
-Total current assets,2570000,3060000,3600000
-Total assets,6400000,6900000,7500000
+Due from related parties,80000,90000,100000
+Prepayments and deposits,120000,140000,160000
+Other current assets,30000,40000,50000
+Cash and cash equivalents,979300,1551200,2472350
+Total current assets,3359300,4271200,5482350
+Total assets,7059300,8001200,9342350
 Trade and other payables,820000,900000,900000
+Due to related parties,60000,70000,80000
+Accruals and other payables,250000,260000,280000
+Income tax payable,40000,50000,60000
 Borrowings - current,300000,300000,300000
-Total current liabilities,1500000,1600000,1800000
+Total current liabilities,1470000,1580000,1620000
 Lease liabilities,500000,450000,400000
 Borrowings,1400000,1200000,900000
-Total equity,2800000,3500000,4250000
+Employees end of service benefits,200000,150000,150000
+Total non-current liabilities,2100000,1800000,1450000
+Total liabilities,3570000,3380000,3070000
+Share capital,1000000,1000000,1000000
+Share premium,200000,200000,200000
+Statutory reserve,250000,250000,250000
+General reserve,100000,100000,100000
+Retained earnings,1939300,3071200,4722350
+Total equity,3489300,4621200,6272350
+Total equity and liabilities,7059300,8001200,9342350
+Statement of changes in equity
+Dividends paid,-100000,-150000,-200000
+Transfer to statutory reserve,0,0,0
+Statement of cash flows
+Profit before tax,1230000,1590000,2065000
+Depreciation and amortisation,310000,340000,360000
+Impairment loss on trade receivables,20000,25000,30000
+"Gain on disposal of property, plant and equipment",-5000,0,-8000
+Finance costs,160000,150000,125000
+Finance income,-20000,-25000,-30000
+Provision for employees end of service benefits,30000,35000,40000
+Operating cash flows before changes in working capital,1725000,2115000,2582000
+(Increase)/decrease in inventories,-100000,-150000,-150000
+(Increase)/decrease in trade and other receivables,-150000,-150000,-100000
+Increase/(decrease) in trade and other payables,50000,80000,0
+Change in due from related parties,-10000,-10000,-10000
+Change in due to related parties,10000,10000,10000
+Cash generated from operations,1525000,1895000,2332000
+Interest paid,-160000,-150000,-125000
+Income tax paid,-110700,-143100,-185850
+Employees end of service benefits paid,-10000,-85000,-40000
+Net cash generated from operating activities,1244300,1516900,1981150
+"Purchase of property, plant and equipment",-450000,-440000,-560000
+"Proceeds from disposal of property, plant and equipment",15000,0,40000
+Purchase of intangible assets,-20000,-30000,-20000
+Interest received,20000,25000,30000
+Net cash used in investing activities,-435000,-445000,-510000
+Proceeds from borrowings,200000,0,0
+Repayment of borrowings,-300000,-300000,-300000
+Repayment of lease liabilities,-50000,-50000,-50000
+Dividends paid,-100000,-150000,-200000
+Net cash used in financing activities,-250000,-500000,-550000
+Net increase in cash and cash equivalents,559300,571900,921150
+Cash and cash equivalents at beginning of the year,420000,979300,1551200
+Cash and cash equivalents at end of the year,979300,1551200,2472350

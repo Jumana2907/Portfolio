@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Journal Entry Testing Tool — Aditya Bhattacharjee</title>
+<meta name="description" content="Upload a general ledger and run 13 standard journal entry tests for fraud risk, with a risk score per entry and an Excel working paper.">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="accent-bar"></div>
+<div class="sheet">
+
+  <header>
+    <a class="back" href="../../">← Back to portfolio</a>
+    <div class="eyebrow">Audit tool</div>
+    <h1>Journal Entry Testing Tool</h1>
+    <p class="intro">Runs standard journal entry tests on a general ledger, the kind used to address the risk of management override (ISA 240), and scores every entry. Your file is read in this browser and is not uploaded anywhere.</p>
+  </header>
+
+  <section>
+    <h2><span class="num">01</span> General ledger</h2>
+    <label class="field">Excel (.xlsx) or CSV: one row per journal line, with a heading row
+      <input type="file" id="file" accept=".xlsx,.csv">
+    </label>
+    <div class="actions">
+      <button type="button" class="link" id="demo">Load made-up sample ledger</button>
+      <a class="link" href="gl-template.csv" download>Download blank template</a>
+    </div>
+    <p class="status" id="file-status" role="status"></p>
+    <div class="grid" id="file-options" hidden>
+      <label class="field" id="sheet-field" hidden>Sheet
+        <select id="sheet"></select>
+      </label>
+      <label class="field">Heading row number
+        <input type="number" id="header-row" min="1" step="1">
+      </label>
+      <label class="field">Dates written as 03/04/2025 mean
+        <select id="date-order"><option value="day">3 April (day first)</option><option value="month">March 4 (month first)</option></select>
+      </label>
+    </div>
+    <p class="status error" id="error" role="alert"></p>
+  </section>
+
+  <section id="map" hidden>
+    <h2><span class="num">02</span> Check the columns</h2>
+    <p class="note">Columns were matched by their headings. Fix any that are wrong. You need an entry number, a posting date and an account, plus either debit and credit columns or one signed amount column. Optional columns switch on more tests.</p>
+    <div class="table-wrap tall"><table id="map-table"></table></div>
+    <ul class="warnings" id="problems"></ul>
+  </section>
+
+  <section id="settings" hidden>
+    <h2><span class="num">03</span> Settings and tests</h2>
+    <p class="note">Defaults suit a typical audit. Change anything to fit the client. Every setting is recorded on the Parameters sheet of the Excel file.</p>
+    <div class="grid">
+      <label class="field">Approval limit<small>Entries just below it are flagged. Leave 0 to skip.</small><input type="number" id="s-limit" min="0" value="0"></label>
+      <label class="field">"Just below" means within (%)<input type="number" id="s-near" min="0" max="50" value="5"></label>
+      <label class="field">Materiality<small>Entries at or above it are flagged. Leave 0 to skip.</small><input type="number" id="s-material" min="0" value="0"></label>
+      <label class="field">High risk means a score of at least<input type="number" id="s-high" min="1" value="3"></label>
+      <label class="field">Round amount: multiple of<input type="number" id="s-roundbase" min="1" value="1000"></label>
+      <label class="field">Round amount: only entries of at least<input type="number" id="s-roundmin" min="0" value="10000"></label>
+      <label class="field">Unusual time: from hour (0 to 23)<input type="number" id="s-afterstart" min="0" max="23" value="22"></label>
+      <label class="field">Unusual time: until hour (0 to 23)<input type="number" id="s-afterend" min="0" max="23" value="5"></label>
+      <label class="field">Back-dated: more than (days)<input type="number" id="s-backdays" min="0" value="30"></label>
+      <label class="field">Infrequent user: at most (entries)<input type="number" id="s-rareuser" min="0" value="5"></label>
+      <label class="field">Rare account: at most (lines)<input type="number" id="s-rareaccount" min="0" value="2"></label>
+      <label class="field">Rare account pair: at most (entries)<input type="number" id="s-pair" min="0" value="2"></label>
+      <label class="field">Period end<select id="s-period"><option value="year">Year-end only</option><option value="quarter">Quarter-ends</option><option value="month">Every month-end</option></select></label>
+      <label class="field">Financial year ends in<select id="s-fye"></select></label>
+      <label class="field">Period end: within (days before)<input type="number" id="s-perdays" min="0" value="3"></label>
+    </div>
+    <p class="note" style="margin-top:18px"><b>Weekend days</b></p>
+    <div class="pick-list">
+      <label class="check"><input type="checkbox" class="weekend" value="5"> Friday</label>
+      <label class="check"><input type="checkbox" class="weekend" value="6" checked> Saturday</label>
+      <label class="check"><input type="checkbox" class="weekend" value="0" checked> Sunday</label>
+    </div>
+    <div class="grid">
+      <label class="field">Public holidays (one date per line, such as 2025-12-02)<small>Fixed-date UAE holidays are filled in. Add the Islamic holidays for the year.</small><textarea id="s-holidays" rows="5"></textarea></label>
+      <label class="field">Vague description words (separated by commas)<small>A description made only of these words is flagged.</small><textarea id="s-keywords" rows="5"></textarea></label>
+    </div>
+    <h3>Tests to run</h3>
+    <div id="test-list"></div>
+    <button type="button" class="btn primary run" id="run">Run tests</button>
+  </section>
+
+  <section id="results" hidden>
+    <h2><span class="num">04</span> Results</h2>
+    <div class="stats" id="stats"></div>
+    <ul class="warnings" id="notrun"></ul>
+    <div class="table-wrap tall"><table id="test-table"></table></div>
+    <h3>Flagged entries</h3>
+    <label class="field sheet-field">Show
+      <select id="filter"></select>
+    </label>
+    <p class="note" id="filter-note"></p>
+    <div class="table-wrap"><table id="entry-table"></table></div>
+    <div class="actions"><button type="button" class="btn primary" id="download">Download Excel working paper</button></div>
+  </section>
+
+  <footer>
+    <span class="stamp">✓ REVIEWED &amp; PREPARED</span><br>
+    BY A. BHATTACHARJEE — DUBAI, UAE
+  </footer>
+</div>
+<script src="exceljs.min.js?v=1"></script>
+<script src="xlsx-lite.js?v=1"></script>
+<script src="tests.js?v=1"></script>
+<script src="sample-data.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>

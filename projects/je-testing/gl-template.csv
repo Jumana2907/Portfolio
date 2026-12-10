@@ -1,0 +1,3 @@
+Journal No,Posting Date,Date Entered,Account Code,Account Name,Description,Debit,Credit,Posted By
+JE-0001,2025-01-02,2025-01-02 09:15,1100,Trade receivables,Sales invoice INV-1001,1050.00,0,user1
+JE-0001,2025-01-02,2025-01-02 09:15,4000,Revenue,Sales invoice INV-1001,0,1050.00,user1

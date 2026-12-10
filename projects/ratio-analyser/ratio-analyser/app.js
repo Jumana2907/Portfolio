@@ -80,9 +80,10 @@ async function readFile(file) {
   await book.xlsx.load(await file.arrayBuffer());
   return book.worksheets.map(function (sheet) {
     var rows = [];
+    var width = sheet.columnCount; // read once: asking for it again for every cell is very slow
     sheet.eachRow(function (r) {
       var values = [];
-      for (var c = 1; c <= sheet.columnCount; c++) values.push(plainValue(r.getCell(c).value));
+      for (var c = 1; c <= width; c++) values.push(plainValue(r.getCell(c).value));
       rows.push(values);
     });
     return { name: sheet.name, rows: rows };
@@ -92,26 +93,62 @@ async function readFile(file) {
 function reset() {
   statements = null;
   results = null;
-  ['match', 'figures', 'results'].forEach(function (id) { $(id).hidden = true; });
+  ['match', 'figures', 'results', 'sheet-pick'].forEach(function (id) { $(id).hidden = true; });
   $('error').textContent = '';
   $('file-status').textContent = '';
 }
 
+var loaded = null;     // { name, sheets } for the file being read
+
 function load(name, sheets) {
   reset();
+  var usable = sheets.filter(function (s) { return readStatements([s]).lines.length; });
+  if (!usable.length) throw new Error('No figures found. Check there is a year heading (such as 2025) above each figure column.');
+  loaded = { name: name, sheets: usable, skipped: sheets.length - usable.length };
+  // With several sheets, start with the ones named like a statement; the person can tick others.
+  var exact = /^(statements? of )?(balance sheets?|financial position|profit (and|or|&) loss|p ?& ?l|income statements?|profit or loss( and other comprehensive income)?|cash ?flows?( statements?)?|cash flows?|changes in equity|equity|sofp|sopl|soci|soce|bs|is|cf)$/i;
+  var chosen = usable.filter(function (s) { return exact.test(s.name.trim()); });
+  if (!chosen.length) chosen = usable.filter(function (s) { return sectionOfText(s.name) || /equity/i.test(s.name); });
+  if (!chosen.length) chosen = usable;
+  setUpSheetPicker(chosen);
+  process(chosen.map(function (s) { return s.name; }));
+}
+
+function setUpSheetPicker(chosen) {
+  var box = $('sheet-pick-list');
+  box.textContent = '';
+  loaded.sheets.forEach(function (sheet) {
+    var label = element('label', undefined, 'check');
+    var input = element('input');
+    input.type = 'checkbox';
+    input.value = sheet.name;
+    input.checked = chosen.indexOf(sheet) !== -1;
+    input.onchange = function () {
+      var names = [].filter.call(box.querySelectorAll('input'), function (i) { return i.checked; }).map(function (i) { return i.value; });
+      if (names.length) process(names); else $('error').textContent = 'Tick at least one sheet.';
+    };
+    label.append(input, ' ' + sheet.name);
+    box.append(label);
+  });
+  $('sheet-pick').hidden = loaded.sheets.length < 2;
+}
+
+function process(names) {
+  var sheets = loaded.sheets.filter(function (s) { return names.indexOf(s.name) !== -1; });
+  ['match', 'figures', 'results'].forEach(function (id) { $(id).hidden = true; });
+  results = null;
+  $('error').textContent = '';
   var read = readStatements(sheets);
-  if (!read.lines.length) throw new Error('No figures found. Check there is a year heading (such as 2025) above each figure column.');
+  if (!read.lines.length) { $('error').textContent = 'No figures found in the ticked sheets.'; return; }
   statements = read;
   years = read.years.map(String);
   mapping = guessMapping(read.lines);
   var matched = mapping.filter(Boolean).length;
-  $('file-status').textContent = name + ': ' + read.lines.length + ' lines read, ' + matched + ' matched, years ' + years.join(', ') + '.';
+  $('file-status').textContent = loaded.name + ': ' + read.lines.length + ' lines read from ' + sheets.length + ' sheet' +
+    (sheets.length === 1 ? '' : 's') + ', ' + matched + ' matched, years ' + years.join(', ') + '.';
   setUpSheetViews();
   drawMatches();
   fillFigures();
-
-  var skipped = sheets.filter(function (s) { return !readStatements([s]).lines.length; }).map(function (s) { return s.name; });
-  if (skipped.length) $('file-status').textContent += ' Skipped (no year headings or figures): ' + skipped.join(', ') + '.';
 }
 
 /* ---------- Choosing a sheet ---------- */

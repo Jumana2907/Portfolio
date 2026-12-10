@@ -21,9 +21,9 @@ var PATTERNS = {
   interest: /^(finance (cost|costs|expense|expenses|charges)|interest (cost|costs|expense|expenses)|borrowing costs|interest and finance (costs|charges))( net)?$/,
   profitBeforeTax: /^(net )?(profit|income|earnings|results?|loss)( for the (year|period))? before (income |corporate )?tax(ation)?( for the (year|period))?$/,
   incomeTax: /^((income|corporate) tax|tax(ation)?)( (expense|expenses|charge|credit|benefit))*( for the (year|period))?$/,
-  netProfit: /^(net )?(profit|income|earnings|results?|loss)( (after|for) (the )?(tax(ation)?|(year|period)))*( (for|of) the (year|period))?( after (income |corporate )?tax(ation)?)?$/,
-  oci: /^(total )?other comprehensive (income|loss|expense)( for the (year|period))?( net of (income )?tax(ation)?)?$/,
-  totalComprehensive: /^total comprehensive (income|loss|expense)( for the (year|period))?( net of tax)?$|^comprehensive (income|loss) for the (year|period)$/,
+  netProfit: /^(net )?(profit|income|earnings|results?|loss)( (after|for) (the )?(tax(ation)?|(year|period)))*( (for|of) the (year|period))?( after (income |corporate )?tax(ation)?)?( (before|after) transfers? .+)?$/,
+  oci: /^(total )?other comprehensive (income|profit|loss|expense)( for the (year|period))?( net of (income )?tax(ation)?)?$/,
+  totalComprehensive: /^total comprehensive (income|profit|loss|expense)( for the (year|period))?( net of tax)?$|^comprehensive (income|loss) for the (year|period)$/,
 
   // Assets
   ppe: /^(property plant (and|&) equipment|property (and|&) equipment|plant (and|&) equipment|ppe|fixed assets|tangible (fixed )?assets)( net)?$/,
@@ -36,7 +36,7 @@ var PATTERNS = {
   totalNonCurrentAssets: /^total non current assets$/,
   inventory: /^(inventory|inventories|stock|stocks)( net)?$/,
   receivables: /^(trade receivables|trade and other receivables|accounts? receivables?|receivables|debtors|trade debtors)( net)?( and prepayments)?$/,
-  dueFromRP: /^((amounts?|balances?) )?due from (a )?(related part(y|ies)|shareholders?|directors?|affiliates?|group companies)$/,
+  dueFromRP: /^((amounts?|balances?) )?due from (a )?(related part(y|ies)|shareholders?|directors?|affiliates?|group companies)( .+)?$/,
   prepayments: /^(prepayments?( (and|&) (other )?(receivables|current assets|assets|deposits))?|prepaid expenses( (and|&) .+)?|advances (and|&) prepayments|other receivables( (and|&) prepayments)?|deposits (and|&) prepayments|prepayments deposits (and|&) other receivables)$/,
   otherCurrentAssets: /^other current assets$/,
   cash: /^(cash|cash and cash equivalents|cash and bank balances|bank balances and cash|cash at bank( (and|&) in hand)?|cash and balances with banks|cash in hand and at bank|cash and bank)$/,
@@ -45,12 +45,12 @@ var PATTERNS = {
 
   // Liabilities
   payables: /^(trade payables|trade and other payables|accounts? payables?|payables|creditors|trade creditors)( (and|&) accruals)?$/,
-  dueToRP: /^((amounts?|balances?) )?due to (a )?(related part(y|ies)|shareholders?|directors?|affiliates?|group companies)$/,
+  dueToRP: /^((amounts?|balances?) )?due to (a )?(related part(y|ies)|shareholders?|directors?|affiliates?|group companies)( .+)?$/,
   otherPayables: /^(accruals( (and|&) (other )?(payables|liabilities))?|accrued (expenses|liabilities)( (and|&) .+)?|other payables( (and|&) accruals)?|other current liabilities|contract liabilities|deferred revenue|advances from customers)$/,
   taxPayable: /^((income|corporate) tax(ation)? (payable|liability|liabilities)|(current )?tax liabilit(y|ies)|provision for (income |corporate )?tax(ation)?|(current )?tax payable|zakat and tax payable)$/,
   currentLiabilities: /^total current liabilities$/,
   debt: /^((current|non current)( portion of)? )?(interest bearing )?(bank )?(borrowing|borrowings|loan|loans|loans and borrowings|term loan|term loans|overdraft|overdrafts|debt|lease liability|lease liabilities|sukuk|bonds|islamic financing|murabaha|bank facilities)( current| non current)?( portion)?$/,
-  eosb: /^((provision for )?(employees?|staff) (end of service|terminal) (benefits?|indemnity|gratuity)( (provision|liability|obligations?))?|(provision for )?end of service (benefits?|indemnity|gratuity)( (provision|liability))?|employee benefits?( obligations?| liabilit(y|ies))?)$/,
+  eosb: /^((provision for )?(employees?|staff) (end (of )?service|terminal) (benefits?|indemnity|gratuity)( (provision|liability|obligations?))?|(provision for )?end of service (benefits?|indemnity|gratuity)( (provision|liability))?|employee benefits?( obligations?| liabilit(y|ies))?)$/,
   provisions: /^(other )?provisions?$/,
   deferredTaxLiability: /^deferred tax liabilit(y|ies)( net)?$/,
   totalNonCurrentLiabilities: /^total non current liabilities$/,
@@ -62,7 +62,7 @@ var PATTERNS = {
   sharePremium: /^(share premium( account)?|additional paid in capital)$/,
   treasuryShares: /^(treasury shares?|own shares|treasury stock)$/,
   statutoryReserve: /^(statutory (and legal )?reserves?|legal reserve|statutory (and|&) legal reserve|legal (and|&) statutory reserve|regulatory reserve)$/,
-  otherReserves: /^(other reserves?|general reserve|capital reserve|revaluation (reserve|surplus)|fair value reserve|hedging reserve|cash flow hedge reserve|foreign currency translation reserve|translation reserve|merger reserve|reserves|other components of equity|fvoci reserve|special reserve|voluntary reserve)$/,
+  otherReserves: /^(other reserves?|general reserve|capital reserve|revaluation (reserve|surplus)|fair value reserve|hedging reserve|cash flow hedge reserve|foreign currency translation reserve|translation reserve|merger reserve|reserves|other components of equity|fvoci reserve|special reserve|voluntary reserve|(partners|shareholders|members|owners)( loan| current| capital)? accounts?|(current|loan) accounts? of (partners|shareholders|owners))$/,
   retainedEarnings: /^(retained (earnings|profits?)|accumulated (losses|profits?|deficit)|retained earnings accumulated (losses|deficit)|accumulated (losses|deficit) retained earnings)$/,
   equityAttributable: /^(total )?equity attributable to (the )?(owners|shareholders|equity holders|equity shareholders|members|parent)( of the (company|parent))?$/,
   nci: /^(non controlling interests?|minority interests?|nci)$/,
@@ -74,14 +74,14 @@ var PATTERNS = {
   transferToReserve: /^transfers? (to|from) (the )?(statutory |legal |general |other )*reserves?$|^transfers? to reserves?$/,
 
   // Cash flow: operating
-  cfStart: /^(net )?(profit|income|earnings|results?|loss)( (before|after) (income |corporate )?tax(ation)?)?( for the (year|period))?( before (income |corporate )?tax(ation)?)?$/,
+  cfStart: /^total comprehensive (income|profit|loss)( for the (year|period))?$|^(net )?(profit|income|earnings|results?|loss)( (before|after) (income |corporate )?tax(ation)?)?( for the (year|period))?( before (income |corporate )?tax(ation)?)?$/,
   cfDepreciation: /^depreciation( (and|&) amorti[sz]ation)?( expenses?)?( (of|on|for) .+)?$/,
   cfAmortisation: /^amorti[sz]ation( expenses?)?( (of|on|for) .+)?$/,
   cfImpairment: /^(impairment|expected credit loss(es)?|ecl|provision for (expected credit loss(es)?|doubtful (debts|receivables|accounts)|impairment)|allowance for .+|(bad debts?|receivables) written off|write offs?)( .+)?$/,
   cfGainOnSale: /^(gain|loss|profit)( (and|or|loss|gain))? (on|from|upon|arising on) (the )?(sale|disposal)( (of|on) .+)?$/,
   cfFinanceCost: /^(finance (cost|costs|expenses?|charges)|interest (expense|expenses|cost|costs))( .+)?$/,
   cfFinanceIncome: /^(finance income|interest income|investment income)( .+)?$/,
-  cfEosbProvision: /^(provision for |charge for |provision charge for )?((employees?|staff) )?(end of service|terminal) (benefits?|indemnity|gratuity)( (provision|charge|expenses?|accrual))?$/,
+  cfEosbProvision: /^(provision for |charge for |provision charge for )?((employees?|staff) )?(end (of )?service|terminal) (benefits?|indemnity|gratuity)( (provision|charge|expenses?|accrual))?$/,
   cfOtherNonCash: /^((other )?non cash (items|adjustments|movements)|other adjustments|adjustments)( .+)?$/,
   cfOperatingBeforeWC: /(before (the )?(changes|movements) in working capital|before working capital( changes| movements)?)$/,
   cfInventory: wc('inventor(y|ies)|stocks?'),
@@ -94,12 +94,12 @@ var PATTERNS = {
   cfCashFromOperations: /^(net )?cash( flows?)?( (generated|provided|used|from|by|in|and|operations))* operations$/,
   cfInterestPaid: /^(interest|finance (cost|costs|charges)|borrowing costs|profit) paid( .+)?$/,
   cfTaxPaid: /^((income|corporate) tax(es)?|tax(es)?|taxation|zakat( (and|&) tax)?) paid( .+)?$|^payments? of (income )?tax(es)?$/,
-  cfEosbPaid: /(end of service|terminal) (benefits?|indemnity|gratuity) paid$|^payments? of (employees )?(end of service|terminal) .+$/,
+  cfEosbPaid: /(end (of )?service|terminal) (benefits?|indemnity|gratuity) paid$|^payments? of (employees )?(end (of )?service|terminal) .+$/,
   cfOperating: /^(net )?cash( flows?)?( (generated|provided|used|from|by|in|and|operating))* operating activities$/,
 
   // Cash flow: investing
   cfPurchasePPE: /^(purchases?|acquisitions?|additions?|payments?|expenditure)( (of|to|for|on))? (property|plant|ppe|fixed assets|capital expenditure|capital work|tangible|equipment|assets)( .+)?$|^capital expenditure$|^capex$/,
-  cfSalePPE: /^(proceeds?|receipts?)( (from|on|of|upon))? (the )?(sale|disposal)( (of|on))? (property|plant|ppe|fixed assets|equipment|tangible|assets|assets held for sale)( .+)?$/,
+  cfSalePPE: /^(proceeds?|receipts?)( (from|on|of|upon))? (the )?(sales?|disposals?)( (of|on))? (property|plant|ppe|fixed assets|equipment|tangible|assets|assets held for sale)( .+)?$/,
   cfPurchaseIntangibles: /^(purchases?|acquisitions?|additions?|payments?|expenditure)( (of|to|for|on))? (intangible( assets)?|software|development (costs?|expenditure)|computer software)( .+)?$/,
   cfPurchaseInvestments: /^(purchases?|acquisitions?|additions?|payments?)( (of|to|for|in))? (investments?|financial assets|shares|securities|investment propert(y|ies)|subsidiar(y|ies)|associates?|joint ventures?)( .+)?$/,
   cfSaleInvestments: /^(proceeds?|receipts?)( (from|on|of|upon))? (the )?(sale|disposal|redemption|maturity|maturities|realisation)( (of|on))? (investments?|financial assets|securities|shares|investment propert(y|ies))( .+)?$/,
@@ -120,8 +120,8 @@ var PATTERNS = {
   // Cash flow: cash movement
   cfNetChange: /^net (change|movement|increase|decrease)( in)? cash( (and|&) (cash )?equivalents| (and|&) bank balances)?$|^(change|movement)( in)? cash( (and|&) (cash )?equivalents)?$/,
   cfFx: /^(effects?|impact) of (exchange rate|foreign (exchange|currency)|currency)( (changes|movements|differences|fluctuations))?( on .+)?$|^foreign (exchange|currency) (differences|translation)( .+)?$|^exchange (difference|differences)( on cash.*)?$/,
-  cfOpening: /^cash( (and|&) (cash )?equivalents| (and|&) bank( balances)?)?( (at|as at))?( the)? (beginning|start|opening)( of)?( the)?( year| period)?$|^opening (cash|balance)( (and|&) (cash )?equivalents)?( balance)?$|^cash( (and|&) (cash )?equivalents)? (at|as at) january$/,
-  cfClosing: /^cash( (and|&) (cash )?equivalents| (and|&) bank( balances)?)?( (at|as at))?( the)? end( of)?( the)?( year| period)?$|^closing (cash|balance)( (and|&) (cash )?equivalents)?( balance)?$|^cash( (and|&) (cash )?equivalents)? (at|as at) december$|^cash (and|&) (cash )?equivalents$|^cash (and|&) bank balances$/
+  cfOpening: /^cash( (and|&) (cash )?equivalents| (and|&) bank( balances)?)?( (at|as at))?( the)? (beginning|start|opening)( of)?( the)?( year| period)?( net)?$|^opening (cash|balance)( (and|&) (cash )?equivalents)?( balance)?$|^cash( (and|&) (cash )?equivalents)? (at|as at) january$/,
+  cfClosing: /^cash( (and|&) (cash )?equivalents| (and|&) bank( balances)?)?( (at|as at))?( the)? end( of)?( the)?( year| period)?( net)?$|^closing (cash|balance)( (and|&) (cash )?equivalents)?( balance)?$|^cash( (and|&) (cash )?equivalents)? (at|as at) december$|^cash (and|&) (cash )?equivalents$|^cash (and|&) bank balances$/
 };
 
 // Which statement each item belongs to. A line under a known heading only matches items from that statement.
@@ -138,6 +138,7 @@ var SUM_ITEMS = ['debt', 'dna', 'otherReserves', 'cfDepreciation', 'cfAmortisati
 
 function cleanLabel(text) {
   return String(text).toLowerCase()
+    .replace(/\(loss\)\s*\/\s*(profit|income)/g, '$1')
     .replace(/\(loss\)|\/\s*loss|\/\s*\(loss\)/g, '')
     .replace(/\(?\bincrease\)?\s*\/\s*\(?decrease\)?|\(?\bdecrease\)?\s*\/\s*\(?increase\)?/g, 'change')
     .replace(/^\s*\(?(less|add)\)?\s*[:\-]\s*/, '')
@@ -218,7 +219,7 @@ function readEquityMatrix(sheet) {
     var label = String(row[0] || '').trim();
     var nums = columns.map(function (col) { return toNumber(row[col.column]); });
     if (!label || nums.every(function (n) { return n === null; })) return;
-    if (/balance|^as at |^at /i.test(label)) {
+    if (/^balances?\b|^as at |^at /i.test(label)) {
       var dates = label.match(/20\d\d/g);
       var opening = /\b0?1(st)?\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)/i.test(label) || /opening|beginning|brought forward/i.test(label);
       if (opening || !dates) { pending = []; return; }
@@ -290,13 +291,20 @@ function readStatements(sheets) {
   return { years: years.slice(-5), lines: lines };
 }
 
+// A label also gets a second chance with any bracketed text removed, such as "(A)" or "(Deem Finance)".
+function fits(pattern, text) {
+  if (pattern.test(cleanLabel(text))) return true;
+  var bare = text.replace(/\([^)]*\)/g, ' ');
+  return bare !== text && pattern.test(cleanLabel(bare));
+}
+
 // Returns one item key (or '') for each line.
 function guessMapping(lines) {
   var mapping = lines.map(function () { return ''; });
   ITEMS.forEach(function (item) {
     var key = item[0], sections = SECTIONS[key], hits = [];
     lines.forEach(function (line, i) {
-      if (mapping[i] || !PATTERNS[key].test(cleanLabel(line.label))) return;
+      if (mapping[i] || !fits(PATTERNS[key], line.label)) return;
       if (line.section && sections.indexOf(line.section) === -1) return;
       hits.push(i);
     });

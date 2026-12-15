@@ -27,7 +27,9 @@
       <label class="field">Commencement date<input type="date" id="start" value="2026-01-01"></label>
       <label class="field">Lease term (months)<small>Non-cancellable period plus any extension you are reasonably certain to use.</small><input type="number" id="term" min="1" max="600" step="1" value="60"></label>
       <label class="field">Currency label<input type="text" id="currency" value="AED" maxlength="6"></label>
-      <label class="field">Payment each time<input type="number" id="payment" min="0" step="any" value="100000"></label>
+      <label class="field">I know the<select id="basis"><option value="each" selected>Payment each time</option><option value="total">Total lease amount (all payments added up)</option></select></label>
+      <label class="field" id="payment-field">Payment each time<input type="number" id="payment" min="0" step="any" value="100000"></label>
+      <label class="field" id="total-field" hidden>Total lease amount<small>All rent over the whole term, before discounting. With a yearly increase, the first payment is worked out so the total matches.</small><input type="number" id="total" min="0" step="any" value="500000"></label>
       <label class="field">Paid every<select id="every"><option value="1">1 month</option><option value="3">3 months</option><option value="6">6 months</option><option value="12" selected>12 months</option></select></label>
       <label class="field">Timing<select id="timing"><option value="arrears" selected>End of each period (arrears)</option><option value="advance">Start of each period (in advance)</option></select></label>
       <label class="field">Yearly increase in rent (%)<small>Fixed increase applied at each lease anniversary. Leave 0 if none.</small><input type="number" id="escalation" step="any" value="0"></label>

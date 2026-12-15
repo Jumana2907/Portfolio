@@ -15,6 +15,12 @@ function readParams() {
     idc: n('idc'), prepaid: n('prepaid'), incentives: n('incentives'), restoration: n('restoration'), fyEnd: Number($('fyend').value) };
   if (p.term < 1 || p.term > 600) return { error: 'The lease term must be between 1 and 600 months.' };
   if (p.term % p.every !== 0) return { error: 'The term is not a whole number of payment periods. Change the term or how often payments are made.' };
+  if ($('basis').value === 'total') {
+    var tot = n('total'), cnt = p.term / p.every, sumF = 0;
+    if (tot <= 0) return { error: 'Enter the total lease amount.' };
+    for (var k = 0; k < cnt; k++) sumF += Math.pow(1 + p.escalation / 100, Math.floor(k * p.every / 12));
+    p.payment = tot / sumF; p.fromTotal = tot;
+  }
   if (p.payment <= 0) return { error: 'Enter the payment amount.' };
   if (p.ibr < 0) return { error: 'The discount rate cannot be negative.' };
   return { p: p };
@@ -23,6 +29,8 @@ function readParams() {
 function stat(v, l) { var d = element('div', undefined, 'stat'); d.append(element('b', v), element('span', l)); return d; }
 
 function update() {
+  $('payment-field').hidden = $('basis').value === 'total';
+  $('total-field').hidden = $('basis').value !== 'total';
   var r = readParams();
   $('error').textContent = r.error || '';
   if (r.error) { $('results').hidden = true; return; }
@@ -32,6 +40,7 @@ function update() {
   var st = $('stats'); st.textContent = '';
   st.append(stat(c + fmt(s.L0), 'Lease liability at start'), stat(c + fmt(s.rou), 'Right-of-use asset at start'), stat(c + fmt(s.dep), 'Depreciation each month'), stat(c + fmt(s.interest), 'Total interest over the lease'));
   var w = $('work'); w.textContent = '';
+  if (p.fromTotal) w.append(element('div', 'Total lease amount ' + c + fmt(p.fromTotal) + ' ÷ ' + (p.term / p.every) + ' payments' + (p.escalation ? ' (allowing for the yearly increase)' : '') + ' gives a first payment of ' + c + fmt(p.payment) + '.'));
   w.append(element('div', 'Monthly discount rate = ' + (p.convention === 'nominal' ? fmt(p.ibr, 2) + '% ÷ 12' : '(1 + ' + fmt(p.ibr, 2) + '%)^(1/12) − 1') + ' = ' + fmt(s.rm * 100, 4) + '%.'));
   w.append(element('div', 'Lease liability = present value of the ' + s.rows.filter(function (r) { return r.pay > 0; }).length + ' payments, each divided by (1 + monthly rate) for every month until it is paid. Total paid: ' + c + fmt(s.total) + '. Liability: ' + c + fmt(s.L0) + '.'));
   w.append(element('div', 'Right-of-use asset = ' + fmt(s.L0) + ' + initial direct costs ' + fmt(p.idc) + ' + payments before start ' + fmt(p.prepaid) + ' − incentives ' + fmt(p.incentives) + ' + restoration ' + fmt(p.restoration) + ' = ' + fmt(s.rou) + '. Depreciated straight line over ' + p.term + ' months.'));
@@ -98,7 +107,7 @@ function buildWorkbook() {
   var sum = wb.addWorksheet('Summary', { views: [{ showGridLines: false }] });
   var sc = wb.addWorksheet('Schedule'), an = wb.addWorksheet('Annual');
   sum.getCell('A1').value = 'IFRS 16 lease: summary'; sum.getCell('A1').font = { bold: true, size: 13 };
-  sum.getCell('A2').value = 'Blue cells are inputs. Everything else is a formula.';
+  sum.getCell('A2').value = 'Blue cells are inputs. Everything else is a formula.' + (p.fromTotal ? ' Payment each time was worked out from a total lease amount of ' + fmt(p.fromTotal) + ' and is entered here as a fixed figure.' : '');
   var inputs = [
     [4, 'Commencement date', new Date(p.start), DATE], [5, 'Lease term (months)', p.term], [6, 'Payment each time', p.payment, NUM],
     [7, 'Paid every (months)', p.every], [8, 'Timing (Arrears or Advance)', p.timing === 'advance' ? 'Advance' : 'Arrears'],
@@ -178,7 +187,7 @@ $('demo').onclick = function () {
   Object.keys(v).forEach(function (k) { $(k).value = v[k]; });
   update();
 };
-['start', 'term', 'payment', 'every', 'timing', 'escalation', 'ibr', 'convention', 'idc', 'prepaid', 'incentives', 'restoration', 'fyend', 'currency'].forEach(function (id) { $(id).oninput = $(id).onchange = update; });
+['start', 'term', 'basis', 'total', 'payment', 'every', 'timing', 'escalation', 'ibr', 'convention', 'idc', 'prepaid', 'incentives', 'restoration', 'fyend', 'currency'].forEach(function (id) { $(id).oninput = $(id).onchange = update; });
 $('sched-filter').onchange = function () { if (res) schedTable(); };
 $('download').onclick = function () {
   try { saveWorkbook(buildWorkbook(), 'IFRS 16 Lease Working Paper.xlsx'); }

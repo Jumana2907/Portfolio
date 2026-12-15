@@ -11,6 +11,9 @@ Audit, accounting and financial analysis. ACCA Affiliate, based in Dubai.
 | [Audit Sampling Calculator](projects/audit-sampling/) | Monetary unit and random sampling with an Excel working paper | [Open](https://jumana2907.github.io/Portfolio/projects/audit-sampling/) |
 | [Financial Ratio Analyser](projects/ratio-analyser/) | 17 ratios across up to five years with Excel workings | [Open](https://jumana2907.github.io/Portfolio/projects/ratio-analyser/) |
 | [Journal Entry Testing Tool](projects/je-testing/) | 13 journal entry tests with risk scoring and an Excel working paper | [Open](https://jumana2907.github.io/Portfolio/projects/je-testing/) |
+| [Budget vs Actual Variance Analyser](projects/variance-analyser/) | Favourable and adverse variances with significance flags, explanations and an Excel working paper | [Open](https://jumana2907.github.io/Portfolio/projects/variance-analyser/) |
+| [Working Capital and Cash Cycle Tool](projects/working-capital/) | Receivable, inventory and payable days, cash conversion cycle and a cash release what-if | [Open](https://jumana2907.github.io/Portfolio/projects/working-capital/) |
+| [Break-even and Sensitivity Tool](projects/break-even/) | Break-even and margin of safety for several products with a two-way sensitivity grid | [Open](https://jumana2907.github.io/Portfolio/projects/break-even/) |
 
 ## Using the sampling calculator
 

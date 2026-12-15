@@ -14,6 +14,8 @@ Audit, accounting and financial analysis. ACCA Affiliate, based in Dubai.
 | [Budget vs Actual Variance Analyser](projects/variance-analyser/) | Favourable and adverse variances with significance flags, explanations and an Excel working paper | [Open](https://jumana2907.github.io/Portfolio/projects/variance-analyser/) |
 | [Working Capital and Cash Cycle Tool](projects/working-capital/) | Receivable, inventory and payable days, cash conversion cycle and a cash release what-if | [Open](https://jumana2907.github.io/Portfolio/projects/working-capital/) |
 | [Break-even and Sensitivity Tool](projects/break-even/) | Break-even and margin of safety for several products with a two-way sensitivity grid | [Open](https://jumana2907.github.io/Portfolio/projects/break-even/) |
+| [IFRS 9 ECL Calculator](projects/ecl-calculator/) | Expected credit loss on receivables using a provision matrix, forward-looking adjustment and specific provisions | [Open](https://jumana2907.github.io/Portfolio/projects/ecl-calculator/) |
+| [IFRS 16 Lease Calculator](projects/ifrs16-lease/) | Lease liability, right-of-use asset, day-one journal and payment schedule | [Open](https://jumana2907.github.io/Portfolio/projects/ifrs16-lease/) |
 
 ## Using the sampling calculator
 

@@ -1,0 +1,7 @@
+Line item,Group,Type,Budget,Actual
+Product sales,Revenue,Income,,
+Service income,Revenue,Income,,
+Cost of goods sold,Cost of sales,Expense,,
+Salaries,Staff costs,Expense,,
+Rent,Premises,Expense,,
+Marketing,Admin,Expense,,

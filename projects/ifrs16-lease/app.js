@@ -28,7 +28,19 @@ function readParams() {
 
 function stat(v, l) { var d = element('div', undefined, 'stat'); d.append(element('b', v), element('span', l)); return d; }
 
+function syncUi() {
+  document.querySelectorAll('.seg').forEach(function (g) {
+    var v = $(g.dataset['for']).value;
+    g.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b.dataset.v === v); });
+  });
+  var c = ($('currency').value || '').trim();
+  document.querySelectorAll('.cur').forEach(function (e) { e.textContent = c || '—'; });
+  var m = Number($('term').value) || 0;
+  $('term-years').textContent = m >= 12 ? fmt(m / 12, m % 12 ? 1 : 0) + ' years' : 'months';
+}
+
 function update() {
+  syncUi();
   $('payment-field').hidden = $('basis').value === 'total';
   $('total-field').hidden = $('basis').value !== 'total';
   var r = readParams();
@@ -182,8 +194,11 @@ function buildWorkbook() {
   return wb;
 }
 
+document.querySelectorAll('.seg button').forEach(function (b) {
+  b.onclick = function () { $(b.parentNode.dataset['for']).value = b.dataset.v; update(); };
+});
 $('demo').onclick = function () {
-  var v = { start: '2026-01-01', term: 60, payment: 100000, every: 12, timing: 'arrears', escalation: 0, ibr: 6, convention: 'effective', idc: 0, prepaid: 0, incentives: 0, restoration: 0, fyend: 12, currency: 'AED' };
+  var v = { basis: 'each', start: '2026-01-01', term: 60, payment: 100000, every: 12, timing: 'arrears', escalation: 0, ibr: 6, convention: 'effective', idc: 0, prepaid: 0, incentives: 0, restoration: 0, fyend: 12, currency: 'AED' };
   Object.keys(v).forEach(function (k) { $(k).value = v[k]; });
   update();
 };

@@ -21,28 +21,44 @@
   </header>
 
   <section>
-    <h2><span class="num">01</span> Lease terms</h2>
-    <div class="actions"><button type="button" class="link" id="demo">Load made-up example (AED 100,000 a year, 5 years, 6%)</button></div>
-    <div class="grid three">
-      <label class="field">Commencement date<input type="date" id="start" value="2026-01-01"></label>
-      <label class="field">Lease term (months)<small>Non-cancellable period plus any extension you are reasonably certain to use.</small><input type="number" id="term" min="1" max="600" step="1" value="60"></label>
-      <label class="field">Currency label<input type="text" id="currency" value="AED" maxlength="6"></label>
-      <label class="field">I know the<select id="basis"><option value="each" selected>Payment each time</option><option value="total">Total lease amount (all payments added up)</option></select></label>
-      <label class="field" id="payment-field">Payment each time<input type="number" id="payment" min="0" step="any" value="100000"></label>
-      <label class="field" id="total-field" hidden>Total lease amount<small>All rent over the whole term, before discounting. With a yearly increase, the first payment is worked out so the total matches.</small><input type="number" id="total" min="0" step="any" value="500000"></label>
-      <label class="field">Paid every<select id="every"><option value="1">1 month</option><option value="3">3 months</option><option value="6">6 months</option><option value="12" selected>12 months</option></select></label>
-      <label class="field">Timing<select id="timing"><option value="arrears" selected>End of each period (arrears)</option><option value="advance">Start of each period (in advance)</option></select></label>
-      <label class="field">Yearly increase in rent (%)<small>Fixed increase applied at each lease anniversary. Leave 0 if none.</small><input type="number" id="escalation" step="any" value="0"></label>
-      <label class="field">Discount rate: incremental borrowing rate (% a year)<input type="number" id="ibr" min="0" step="any" value="6"></label>
-      <label class="field">The rate is<select id="convention"><option value="effective" selected>Effective annual rate</option><option value="nominal">Nominal annual rate (÷ 12)</option></select></label>
+    <h2><span class="num">01</span> Lease details</h2>
+    <div class="actions"><button type="button" class="link" id="demo">Fill in a made-up example (AED 100,000 a year for 5 years, 6%)</button></div>
+
+    <div class="cardx"><div class="ct"><b>1</b>The lease</div>
+      <div class="grid three">
+        <div class="f"><label for="start">Start date</label><div class="box"><input type="date" id="start" value="2026-01-01"></div><small>The day the lease begins</small></div>
+        <div class="f"><label for="term">Length of lease</label><div class="box"><input type="number" id="term" min="1" max="600" step="1" value="60"><span class="u" id="term-years">5 years</span></div><small>In months. Include extensions you will probably use.</small></div>
+        <div class="f"><label for="fyend">Your financial year ends in</label><div class="box"><select id="fyend"></select></div><small>Used for the yearly figures</small></div>
+      </div>
     </div>
-    <div class="subhead">Other amounts at the start</div>
-    <div class="grid three">
-      <label class="field">Initial direct costs<input type="number" id="idc" min="0" step="any" value="0"></label>
-      <label class="field">Payments made before commencement<input type="number" id="prepaid" min="0" step="any" value="0"></label>
-      <label class="field">Lease incentives received<input type="number" id="incentives" min="0" step="any" value="0"></label>
-      <label class="field">Estimated restoration cost<small>Provision for returning the premises to their original state.</small><input type="number" id="restoration" min="0" step="any" value="0"></label>
-      <label class="field">Financial year ends in<select id="fyend"></select></label>
+
+    <div class="cardx"><div class="ct"><b>2</b>The rent</div>
+      <div class="f wide"><label>How is the rent stated in your lease?</label>
+        <input type="hidden" id="basis" value="each"><div class="seg" data-for="basis"><button type="button" data-v="each">Per payment</button><button type="button" data-v="total">Total for the whole lease</button></div>
+        <small>Example: "AED 8,000 a month" is per payment. "AED 500,000 over 5 years" is the total.</small></div>
+      <div class="grid">
+        <div class="f" id="payment-field"><label for="payment">Amount of each payment</label><div class="box"><span class="u pre cur">AED</span><input type="number" id="payment" min="0" step="any" value="100000"></div></div>
+        <div class="f" id="total-field" hidden><label for="total">Total rent for the whole lease</label><div class="box"><span class="u pre cur">AED</span><input type="number" id="total" min="0" step="any" value="500000"></div><small>With a yearly increase, the first payment is worked out so the total matches.</small></div>
+        <div class="f"><label>Paid every</label><input type="hidden" id="every" value="12"><div class="seg" data-for="every"><button type="button" data-v="1">1 month</button><button type="button" data-v="3">3 months</button><button type="button" data-v="6">6 months</button><button type="button" data-v="12">12 months</button></div></div>
+        <div class="f"><label>When is each payment made?</label><input type="hidden" id="timing" value="arrears"><div class="seg" data-for="timing"><button type="button" data-v="arrears">End of period</button><button type="button" data-v="advance">Start of period</button></div><small>Rent is often paid at the start of the period.</small></div>
+        <div class="f"><label for="escalation">Yearly rent increase <span class="opt">optional</span></label><div class="box"><input type="number" id="escalation" step="any" value="0"><span class="u">% a year</span></div><small>A fixed increase at each anniversary. Leave 0 if none.</small></div>
+      </div>
+    </div>
+
+    <div class="cardx"><div class="ct"><b>3</b>Discount rate</div>
+      <div class="grid">
+        <div class="f"><label for="ibr">Incremental borrowing rate</label><div class="box"><input type="number" id="ibr" min="0" step="any" value="6"><span class="u">% a year</span></div><small>What the company would pay to borrow the same amount over the same term</small></div>
+        <div class="f"><label>Rate type</label><input type="hidden" id="convention" value="effective"><div class="seg" data-for="convention"><button type="button" data-v="effective">Effective annual</button><button type="button" data-v="nominal">Nominal (÷ 12)</button></div><small>If your rate is just "6% a year", choose effective.</small></div>
+      </div>
+      <details class="more"><summary>Extra start-up amounts <span class="opt">optional</span></summary>
+        <div class="grid three">
+          <div class="f"><label for="idc">Initial direct costs</label><div class="box"><span class="u pre cur">AED</span><input type="number" id="idc" min="0" step="any" value="0"></div><small>Legal and agent fees to get the lease</small></div>
+          <div class="f"><label for="prepaid">Paid before the start</label><div class="box"><span class="u pre cur">AED</span><input type="number" id="prepaid" min="0" step="any" value="0"></div><small>Rent paid before the start date</small></div>
+          <div class="f"><label for="incentives">Incentives received</label><div class="box"><span class="u pre cur">AED</span><input type="number" id="incentives" min="0" step="any" value="0"></div><small>For example a rent-free contribution</small></div>
+          <div class="f"><label for="restoration">Restoration cost</label><div class="box"><span class="u pre cur">AED</span><input type="number" id="restoration" min="0" step="any" value="0"></div><small>Expected cost to restore the premises</small></div>
+          <div class="f"><label for="currency">Currency label</label><div class="box"><input type="text" id="currency" value="AED" maxlength="6"></div></div>
+        </div>
+      </details>
     </div>
     <p class="status error" id="error" role="alert"></p>
   </section>

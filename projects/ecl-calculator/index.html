@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IFRS 9 ECL Calculator — Aditya Bhattacharjee</title>
+<meta name="description" content="Upload a receivables ageing report or invoice list, apply a provision matrix with a forward-looking adjustment, add specific provisions and get the allowance, the journal and an Excel working paper.">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="accent-bar"></div>
+<div class="sheet">
+
+  <header>
+    <a class="back" href="../../">← Back to portfolio</a>
+    <div class="eyebrow">IFRS tool</div>
+    <h1>IFRS 9 ECL Calculator</h1>
+    <p class="intro">Works out the expected credit loss allowance on trade receivables using the simplified approach: a provision matrix by age, a forward-looking adjustment, and specific provisions for credit-impaired customers. Your file is read in this browser and is not uploaded anywhere.</p>
+  </header>
+
+  <section>
+    <h2><span class="num">01</span> Receivables file</h2>
+    <label class="field">What does your file look like?
+      <select id="layout">
+        <option value="ageing">Ageing report: one column for each age band</option>
+        <option value="invoice">Invoice list: one row per open invoice with a due date</option>
+      </select>
+    </label>
+    <label class="field" style="margin-top:14px">Excel (.xlsx) or CSV with a heading row
+      <input type="file" id="file" accept=".xlsx,.csv">
+    </label>
+    <div class="actions">
+      <button type="button" class="link" id="demo-ageing">Load made-up ageing report</button>
+      <button type="button" class="link" id="demo-invoice">Load made-up invoice list</button>
+      <a class="link" id="template" href="ageing-template.csv" download>Download blank template</a>
+    </div>
+    <p class="status" id="file-status" role="status"></p>
+    <div class="grid" id="file-options" hidden>
+      <label class="field" id="sheet-field" hidden>Sheet
+        <select id="sheet"></select>
+      </label>
+      <label class="field">Heading row number
+        <input type="number" id="header-row" min="1" step="1">
+      </label>
+      <label class="field" id="asat-field" hidden>Reporting date (age is counted to this date)
+        <input type="date" id="asat" value="2025-12-31">
+      </label>
+      <label class="field" id="terms-field" hidden>Credit terms when there is no due date (days)
+        <input type="number" id="terms" min="0" step="1" value="30">
+      </label>
+      <label class="field" id="dateorder-field" hidden>Dates written as 03/04/2025 mean
+        <select id="date-order"><option value="day">3 April (day first)</option><option value="month">March 4 (month first)</option></select>
+      </label>
+    </div>
+    <p class="status error" id="error" role="alert"></p>
+  </section>
+
+  <section id="map" hidden>
+    <h2><span class="num">02</span> Check the columns</h2>
+    <p class="note">Columns were matched by their headings. Fix any that are wrong. A Total column should not be chosen for any age band.</p>
+    <div class="table-wrap tall"><table id="map-table"></table></div>
+    <ul class="warnings" id="problems"></ul>
+  </section>
+
+  <section id="settings" hidden>
+    <h2><span class="num">03</span> Provision matrix</h2>
+    <p class="note">The loss rate is the share of a balance in that age band expected never to be collected. Start from your own history, then adjust for what you expect ahead (the forward-looking adjustment below). The rates here are made-up examples. To work a rate out from history, enter the balance in the band at the start of the period and the amount of it written off later: written off ÷ balance. Example: 50,000 ÷ 2,000,000 = 2.5%.</p>
+    <div class="table-wrap tall"><table id="matrix-table"></table></div>
+    <div class="grid">
+      <label class="field">Forward-looking adjustment (%)<small>Raises every rate by this share. Example: 10% turns a 5% rate into 5.5%. Use a negative number if conditions are improving.</small><input type="number" id="uplift" step="any" value="10"></label>
+      <label class="field">Opening allowance (last year's closing)<small>Leave 0 if not known.</small><input type="number" id="opening" step="any" value="0"></label>
+      <label class="field">Receivables written off during the year<small>Debts removed against the allowance.</small><input type="number" id="writeoff" min="0" step="any" value="0"></label>
+      <label class="field">Currency label<input type="text" id="currency" value="AED" maxlength="6"></label>
+    </div>
+  </section>
+
+  <section id="results" hidden>
+    <h2><span class="num">04</span> Results</h2>
+    <div class="stats" id="stats"></div>
+    <div class="work" id="work"></div>
+    <div class="subhead">By age band</div>
+    <div class="table-wrap tall"><table id="bucket-table"></table></div>
+    <svg class="chart" id="chart" viewBox="0 0 720 300" role="img" aria-label="Balance and expected credit loss by age band"></svg>
+    <div class="legend" id="legend"></div>
+    <div class="subhead">By customer</div>
+    <p class="note">For a customer you have assessed individually (for example one in dispute or in liquidation), type a specific percentage. It replaces the matrix for that customer. Leave it blank to use the matrix.</p>
+    <label class="field sheet-field">Show
+      <select id="cust-filter">
+        <option value="top">Largest 15 allowances</option>
+        <option value="all">All customers</option>
+        <option value="specific">Specific provisions only</option>
+      </select>
+    </label>
+    <div class="table-wrap"><table id="cust-table"></table></div>
+    <div class="subhead">Movement and journal</div>
+    <div class="work" id="journal"></div>
+    <div class="actions"><button type="button" class="btn primary" id="download">Download Excel working paper</button></div>
+  </section>
+
+  <footer>
+    <span class="stamp">✓ REVIEWED &amp; PREPARED</span><br>
+    BY A. BHATTACHARJEE — DUBAI, UAE
+  </footer>
+</div>
+<script src="exceljs.min.js?v=1"></script>
+<script src="xlsx-lite.js?v=1"></script>
+<script src="common.js?v=1"></script>
+<script src="reader.js?v=1"></script>
+<script src="dates.js?v=1"></script>
+<script src="calc.js?v=1"></script>
+<script src="sample-data.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>

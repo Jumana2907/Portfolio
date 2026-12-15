@@ -1,0 +1,3 @@
+Customer,Invoice no,Invoice date,Due date,Outstanding amount
+Customer A,INV-001,01/10/2025,31/10/2025,
+Customer B,INV-002,15/11/2025,15/12/2025,

@@ -465,6 +465,9 @@
     padding:20px 18px;text-decoration:none;color:var(--ink);
     transition:box-shadow .2s ease, transform .2s ease;
   }
+  .project-grid.collapsed .project:nth-child(n+4){display:none;}
+  .projects-more{display:flex;justify-content:center;margin-top:20px;}
+  .projects-more .btn{cursor:pointer;}
   .project:hover{box-shadow:0 6px 18px rgba(22,35,62,0.08);transform:translateY(-2px);}
   .project-tag,.project-link{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent);}
   .project-title{font-family:'Fraunces',serif;font-size:20px;font-weight:500;line-height:1.25;margin:10px 0;}
@@ -620,6 +623,8 @@
     .rec-text.clamp{display:block;-webkit-line-clamp:unset;overflow:visible;}
     .cred-action{display:none;}
     .gallery{grid-template-columns:repeat(4,1fr);}
+    .project-grid.collapsed .project:nth-child(n+4){display:flex !important;}
+    .projects-more{display:none;}
     dialog.lightbox{display:none !important;}
     a{color:inherit;text-decoration:none;}
     header.top{animation:none;}
@@ -803,7 +808,7 @@
       <svg viewBox="0 0 20 20" fill="none" stroke="#8A2432" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M2 5 h6 l2 2 h8 v10 h-16 z"/></svg>
       <span class="num">05</span> Projects
     </h2>
-    <div class="project-grid">
+    <div class="project-grid" id="project-grid">
       <a class="project" href="projects/audit-sampling/">
         <span class="project-tag">Web tool · Audit</span>
         <span class="project-title">Audit sampling calculator</span>
@@ -885,6 +890,7 @@
         <span class="project-link">Open tool ↗</span>
       </a>
     </div>
+    <div class="projects-more"><button type="button" class="btn" id="projects-toggle" aria-expanded="false" aria-controls="project-grid" hidden></button></div>
   </section>
 
   <section id="education">
@@ -1048,6 +1054,20 @@ var volunteering=[
    points:["Planned and decorated the hallway and classroom for the freshers' orientation, sourcing the materials.","Ran games and activities on the day and coordinated with teachers and staff so the programme ran smoothly."],
    photos:[{src:"images/volunteer/manipal-week-of-welcome.jpg",alt:"Student speaking into a microphone while seated classmates look on, in a classroom decorated with balloons",caption:"Hosting activities at the Manipal Week of Welcome"}]}
 ];
+
+(function(){
+  var grid=document.getElementById('project-grid'),btn=document.getElementById('projects-toggle');
+  if(!grid||!btn)return;
+  var n=grid.querySelectorAll('.project').length,keep=3;
+  if(n<=keep)return;
+  function label(open){btn.textContent=open?'Show fewer projects':'Show all '+n+' projects';btn.setAttribute('aria-expanded',String(open));}
+  grid.classList.add('collapsed');label(false);btn.hidden=false;
+  btn.addEventListener('click',function(){
+    var open=grid.classList.toggle('collapsed')===false;
+    label(open);
+    if(!open){var h=document.getElementById('projects');if(h)h.scrollIntoView({block:'start'});}
+  });
+})();
 
 (function(){
   var list=document.getElementById('vol-list'),sec=document.getElementById('volunteering');
